@@ -94,7 +94,7 @@ export const Footer: React.FC = () => {
                 Phone: <a href={COMPANY_INFO.phoneTel} className="text-white hover:text-purple-300 font-mono underline underline-offset-2">{COMPANY_INFO.phone}</a>
               </div>
               <div>
-                Location: <span className="text-purple-200">{COMPANY_INFO.location}</span>
+                Address: <span className="text-purple-200">{COMPANY_INFO.location}</span>
               </div>
               <div className="pt-1">
                 <a

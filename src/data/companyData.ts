@@ -8,7 +8,7 @@ export const COMPANY_INFO = {
   flagshipTagline: "Unified Platform for 8 Autonomous AI Agents: Receptionist, Chief of Staff, Concierge, Security Auditor, Brand Manager, Insight Analyst, Sales Agent & Success Manager",
   email: "contact@purpleangelstech.com",
   freeTrialDays: 30,
-  location: "Wyoming, USA",
+  location: "30 N Gould St, Ste R, Sheridan, WY 82801",
   availability: "24/7/365 Autonomous Operation",
 };
 
@@ -208,6 +208,10 @@ export const KNOWLEDGE_BASE_ITEMS = [
   {
     keywords: ["game", "games", "gaming", "voxel", "sandbox", "entertainment"],
     answer: "Alongside Sentineil AI, our engineering lab builds procedural interactive 3D voxel worlds and AI narrative simulations in our incubator.",
+  },
+  {
+    keywords: ["address", "location", "headquarters", "office"],
+    answer: "Our address is 30 N Gould St, Ste R, Sheridan, WY 82801. You can also reach our 24/7 AI Receptionist anytime at +1-307-263-6162.",
   },
   {
     keywords: ["integration", "crm", "zapier", "salesforce", "hubspot", "connect"],
