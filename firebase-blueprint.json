@@ -1,0 +1,82 @@
+{
+  "entities": {
+    "Lead": {
+      "title": "Trial Lead",
+      "description": "Enterprise customer lead submission for Sentineil AI 14-day free trial",
+      "type": "object",
+      "properties": {
+        "fullName": {
+          "type": "string",
+          "description": "Full name of the corporate representative",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "businessEmail": {
+          "type": "string",
+          "description": "Corporate email address",
+          "format": "email",
+          "maxLength": 150
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "Direct contact phone number",
+          "maxLength": 30
+        },
+        "companyName": {
+          "type": "string",
+          "description": "Company or enterprise organization name",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "planPreference": {
+          "type": "string",
+          "description": "Selected trial package tier",
+          "enum": ["starter", "enterprise"]
+        },
+        "source": {
+          "type": "string",
+          "description": "Lead acquisition source channel",
+          "maxLength": 100
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO timestamp of when the lead was captured"
+        }
+      },
+      "required": ["fullName", "businessEmail", "phoneNumber", "companyName", "planPreference", "source", "createdAt"]
+    },
+    "WaitlistEntry": {
+      "title": "Waitlist Entry",
+      "description": "Priority waitlist sign-up for incubation products",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "Subscriber work email address",
+          "format": "email",
+          "maxLength": 150
+        },
+        "product": {
+          "type": "string",
+          "description": "Product name for waitlist access",
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO timestamp of signup"
+        }
+      },
+      "required": ["email", "product", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/leads/{leadId}": {
+      "schema": "Lead",
+      "description": "Collection of prospective enterprise trial claims"
+    },
+    "/waitlist/{waitlistId}": {
+      "schema": "WaitlistEntry",
+      "description": "Collection of early access waitlist entries"
+    }
+  }
+}

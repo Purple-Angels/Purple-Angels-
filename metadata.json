@@ -1,0 +1,6 @@
+{
+  "name": "Purple Angels Tech - Sentineil AI Platform: AI Workforce & AI Security Auditor",
+  "description": "Purple Angels Tech presents Sentineil AI: the premier unified platform for autonomous enterprise AI Workforces and AI Security Auditing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

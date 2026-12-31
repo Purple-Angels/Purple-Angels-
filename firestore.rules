@@ -1,0 +1,66 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net: Default-deny all unmapped operations
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Helper Functions ---
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+        request.auth.token.email == 'sentineilai26@gmail.com' &&
+        request.auth.token.email_verified == true;
+    }
+
+    // Validation for Lead entity
+    function isValidLead(data) {
+      return data.keys().hasAll(['fullName', 'businessEmail', 'phoneNumber', 'companyName', 'planPreference', 'source', 'createdAt']) &&
+        data.keys().hasOnly(['fullName', 'businessEmail', 'phoneNumber', 'companyName', 'planPreference', 'source', 'createdAt']) &&
+        data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 100 &&
+        data.businessEmail is string && data.businessEmail.size() <= 150 && data.businessEmail.matches('.+@.+\\..+') &&
+        data.phoneNumber is string && data.phoneNumber.size() <= 30 &&
+        data.companyName is string && data.companyName.size() >= 2 && data.companyName.size() <= 120 &&
+        data.planPreference in ['starter', 'enterprise'] &&
+        data.source is string && data.source.size() <= 100 &&
+        data.createdAt is string && data.createdAt.size() <= 50;
+    }
+
+    // Validation for WaitlistEntry entity
+    function isValidWaitlist(data) {
+      return data.keys().hasAll(['email', 'product', 'createdAt']) &&
+        data.keys().hasOnly(['email', 'product', 'createdAt']) &&
+        data.email is string && data.email.size() <= 150 && data.email.matches('.+@.+\\..+') &&
+        data.product is string && data.product.size() <= 80 &&
+        data.createdAt is string && data.createdAt.size() <= 50;
+    }
+
+    // Leads collection: Public creation with strict schema validation; reads/updates restricted to administrator
+    match /leads/{leadId} {
+      allow create: if isValidId(leadId) && isValidLead(incoming());
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Waitlist collection: Public creation with strict schema validation; reads/updates restricted to administrator
+    match /waitlist/{waitlistId} {
+      allow create: if isValidId(waitlistId) && isValidWaitlist(incoming());
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}

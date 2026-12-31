@@ -1,0 +1,12 @@
+{
+  "projectId": "sentineil-ai",
+  "appId": "1:159766275137:web:815588089fcb912652d2c0",
+  "apiKey": "AIzaSyD2zXSjQrbX4xHwoYxA6uOok5eVvXrORoA",
+  "authDomain": "sentineil-ai.firebaseapp.com",
+  "firestoreDatabaseId": "ai-studio-fluxui-738faae2-7d1e-4849-95ac-1991d5e70169",
+  "storageBucket": "sentineil-ai.firebasestorage.app",
+  "messagingSenderId": "159766275137",
+  "measurementId": "",
+  "oAuthClientId": "159766275137-uti38vfd51atgkrnlugjl7rnioklr5ei.apps.googleusercontent.com",
+  "recaptchaSiteKey": ""
+}
